@@ -1,0 +1,27 @@
+// Loads the browser scripts into Node in the same order as index.html; they attach themselves to globalThis.SL.
+const path = require('path');
+
+const files = [
+  'data/profiles.js',
+  'data/cards.js',
+  'data/events.js',
+  'data/levels.js',
+  'data/chain.js',
+  'data/rubric.js',
+  'engine/sim.js',
+  'engine/explain.js',
+  'engine/score.js',
+  'engine/puzzle.js',
+  'storage.js',
+  'i18n.js',
+  'game.js',
+  'progress.js',
+  'player.js',
+  'export.js'
+];
+
+for (const file of files) require(path.join(__dirname, '..', 'js', file));
+
+module.exports = globalThis.SL;
+// The list stays off the SL object the game uses; data.test.js compares it with the order in index.html.
+Object.defineProperty(module.exports, 'files', { value: files });

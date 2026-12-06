@@ -1,0 +1,11 @@
+{
+  "name": "lights-off",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lights Off: an educational game about Theory of Change and behaviour change, built on the GreenToC course “Transformarea Verde”.",
+  "scripts": {
+    "test": "node --test",
+    "balance": "node tools/balance.js"
+  },
+  "license": "MIT"
+}
