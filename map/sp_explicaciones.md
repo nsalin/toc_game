@@ -13,7 +13,7 @@ Todas las soluciones se comprobaron en el motor del juego (no hay elementos alea
 Lights Off es un juego educativo sobre la **Teoría del Cambio** y el ahorro de energía en el campus, basado en el curso «Transformarea Verde» (Transformación Verde) del proyecto Erasmus+ GreenToC. Coordinas el proyecto que debe reducir el consumo eléctrico de una universidad: eliges medidas, ves cómo reaccionan los estudiantes, descubres cuáles de tus supuestos se sostienen y, al final, escribes tu Teoría del Cambio en una página.
 
 - Se juega en el navegador, sin instalar nada y sin cuenta: https://nsalin.github.io/toc_game/ (o con doble clic en `index.html`).
-- 7 niveles, unos 30 minutos; en rumano, inglés y español (los botones RO/EN/ES de la barra superior), en ordenador, tableta y móvil. El juego se abre en el idioma del navegador: español o rumano; si no, inglés. En esta guía, los textos de pantalla aparecen **en negrita**, tal como se ven en español.
+- 7 niveles, unos 30 minutos; en rumano, inglés y español (el menú de idioma 🌐 de la barra superior), en ordenador, tableta y móvil. El juego se abre en el idioma del navegador: español o rumano; si no, inglés. En esta guía, los textos de pantalla aparecen **en negrita**, tal como se ven en español.
 - La Teoría del Cambio empieza por el final: primero el impacto que se quiere lograr y después el camino hasta él. La cadena tiene cinco eslabones, **Insumos → Actividades → Productos → Resultados → Impacto**, y entre los eslabones hay **supuestos**: algunos dependen de nosotros y son sólidos; otros dependen de las personas y son frágiles (curso C4).
 
 | Teoría del Cambio | En el juego |

@@ -13,7 +13,7 @@ Toate soluțiile de mai jos au fost verificate în motorul jocului (jocul nu are
 Lights Off e un joc educațional despre **Teoria Schimbării** și economisirea energiei în campus, construit pe cursul „Transformarea Verde” al proiectului Erasmus+ GreenToC. Coordonezi proiectul care trebuie să reducă consumul de electricitate al unei universități: alegi măsuri, vezi cum reacționează studenții, afli care dintre ipotezele tale țin și, la final, îți scrii Teoria Schimbării pe o pagină.
 
 - Se joacă în browser, fără instalare și fără cont: https://nsalin.github.io/toc_game/ (sau cu dublu-clic pe `index.html`).
-- 7 niveluri, cam 30 de minute; în română, engleză și spaniolă (butoanele RO/EN/ES din bara de sus), pe calculator, tabletă și telefon. Jocul se deschide în limba browserului: română sau spaniolă, altfel engleză.
+- 7 niveluri, cam 30 de minute; în română, engleză și spaniolă (meniul de limbă 🌐 din bara de sus), pe calculator, tabletă și telefon. Jocul se deschide în limba browserului: română sau spaniolă, altfel engleză.
 - Teoria Schimbării pornește de la capăt: întâi impactul dorit, apoi drumul până la el. Lanțul are cinci verigi, **resurse → activități → rezultate directe → rezultate → impact**, iar între verigi stau **ipoteze**: unele depind de noi și sunt solide, altele depind de oameni și sunt fragile (cursul C4).
 
 | Teoria Schimbării | În joc |

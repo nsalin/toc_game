@@ -46,9 +46,11 @@ button { font: inherit; color: inherit; }
 .stats + .tools { margin-left: 0; }
 .tool { padding: 7px 12px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 10px; background: transparent; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; }
 .tool:hover { background: rgba(255, 255, 255, .12); }
-.langs { display: flex; gap: 4px; }
-.tool.lang { min-width: 40px; padding: 7px 8px; }
-.tool.lang.on { color: #0a2216; background: #fff; border-color: #fff; }
+.tool.lang-pick { position: relative; display: inline-flex; align-items: center; gap: 6px; }
+.lang-pick .chevron { font-size: 11px; opacity: .8; }
+/* The real <select> covers the whole chip, invisible: a click anywhere on it opens the browser's list (16px: no zoom on iOS) */
+.lang-pick select { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; font-size: 16px; cursor: pointer; }
+.lang-pick:has(select:focus-visible) { outline: 3px solid var(--gold); outline-offset: 2px; }
 .brand { user-select: none; }
 .reveal-badge { align-self: center; font-size: 18px; }
 
@@ -540,7 +542,6 @@ button.actor:not([aria-disabled="true"]):hover { border-color: #d7b8d9; border-l
   .stats { order: 3; width: 100%; margin-left: 0; gap: 6px; }
   .stat { padding: 4px 8px; font-size: 12.5px; }
   .stats + .tools, .tools { margin-left: auto; }
-  .tool.lang { min-width: 34px; padding: 6px; }
   .hero { flex-direction: column; align-items: flex-start; gap: 12px; padding: 18px; }
   .hero-logo { width: 60px; height: 60px; font-size: 32px; border-radius: 18px; }
   .hero h1 { font-size: 28px; }

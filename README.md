@@ -10,7 +10,7 @@ An educational game about the Theory of Change and saving energy on campus, buil
 
 ## How to play
 
-Play online, or open `index.html` in a browser with a double-click. No server is needed; opened from the file, the game also works offline. The language follows the browser (Romanian or Spanish, otherwise English) and can be changed with the RO/EN/ES buttons in the top bar.
+Play online, or open `index.html` in a browser with a double-click. No server is needed; opened from the file, the game also works offline. The language follows the browser (Romanian or Spanish, otherwise English) and can be changed from the 🌐 language menu in the top bar.
 
 On first launch you fill in your profile (every field is optional; “Skip” keeps the game’s values): your name, faculty and group, university, number of students, yearly electricity use, price per kWh and currency (€ or lei). The game uses them in its texts, in the figures it shows (students, posters, bulbs, rooms), in the report to the rector and on the export page. Budgets, goals and effects stay the same, so the difficulty does not change; in lei, amounts are shown at the rounded rate of €1 = 5 lei. You can change the profile from the menu with “Edit profile”.
 

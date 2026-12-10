@@ -120,8 +120,26 @@
   // Each language under its own name, so it can be found whatever language is on screen.
   const LANG_NAMES = { ro: 'Română', en: 'English', es: 'Español' };
 
+  // Letters typed on the language menu count towards the secret word (main.js), so its type-ahead is turned off.
+  function noTypeAhead(event) {
+    if (/^\S$/.test(event.key) && !event.ctrlKey && !event.metaKey && !event.altKey) event.preventDefault();
+  }
+
+  // The current language, with a native <select> laid over it (style.css): the browser's own list, by mouse, keyboard or touch.
+  function languageMenu(act) {
+    const { t, lang, LANGS } = SL.i18n;
+    return h('div', { class: 'tool lang-pick' },
+      h('span', { 'aria-hidden': 'true' }, '🌐'),
+      h('span', { 'aria-hidden': 'true' }, LANG_NAMES[lang]),
+      h('span', { class: 'chevron', 'aria-hidden': 'true' }, '▾'),
+      h('select', {
+        class: 'lang-select', 'aria-label': t('lang.label'), 'data-focus': 'nav:lang',
+        onchange: (event) => act.lang(event.currentTarget.value), onkeydown: noTypeAhead
+      }, LANGS.map((code) => h('option', { value: code, lang: code, selected: code === lang }, LANG_NAMES[code]))));
+  }
+
   function topbar(app, act, options) {
-    const { t, pick, lang, LANGS } = SL.i18n;
+    const { t, pick } = SL.i18n;
     const { level, stats } = options || {};
     const reveal = app.reveal || { all: false };
     return h('header', { class: 'topbar' },
@@ -136,11 +154,7 @@
         app.screen === 'menu'
           ? null
           : h('button', { class: 'tool', type: 'button', 'data-focus': 'nav:menu', onclick: act.menu }, `☰ ${t('nav.menu')}`),
-        h('div', { class: 'langs', role: 'group', 'aria-label': t('lang.label') },
-          LANGS.map((code) => h('button', {
-            class: code === lang ? 'tool lang on' : 'tool lang', type: 'button', lang: code, 'aria-pressed': String(code === lang),
-            'aria-label': LANG_NAMES[code], 'data-focus': `nav:lang:${code}`, onclick: () => act.lang(code)
-          }, code.toUpperCase())))));
+        languageMenu(act)));
   }
 
   SL.ui.parts = {
