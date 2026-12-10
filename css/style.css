@@ -262,6 +262,7 @@ button { font: inherit; color: inherit; }
 .card.used .head { padding-right: 0; }
 .badge { flex: none; padding: 2px 8px; border-radius: 99px; background: var(--gold); font-size: 10.5px; font-weight: 800; color: #4a3300; }
 .badge.soft { background: #e8eeea; color: var(--muted); }
+.badge.started { background: var(--teal-l); color: var(--teal-d); }
 .action { display: flex; flex-direction: column; gap: 10px; padding: 16px; }
 .action h2 { font-size: 16px; }
 .action p { margin: 0; font-size: 14px; }

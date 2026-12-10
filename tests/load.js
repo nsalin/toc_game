@@ -19,7 +19,8 @@ const files = [
   'progress.js',
   'player.js',
   'export.js',
-  'solution.js'
+  'solution.js',
+  'resume.js'
 ];
 
 for (const file of files) require(path.join(__dirname, '..', 'js', file));

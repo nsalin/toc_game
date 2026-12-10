@@ -1,6 +1,8 @@
 /*
  * Lights Off: the application – which screen is shown, what the player's actions do, and rendering.
  * Every action changes the state, then the screen is rebuilt; focus and scroll are kept where they were.
+ * The level being played is saved after every change (resume.js) and the address names the page (#level-3), so a
+ * reload goes back to the same place, and the browser's Back and Forward move between the menu and the levels.
  */
 (function (root) {
   'use strict';
@@ -11,12 +13,16 @@
   const first = !SL.player.saved();
   const app = {
     screen: first ? 'setup' : 'menu', levelId: null, session: null, modal: null, reportChoice: null,
-    progress: SL.progress.load(), confirmClear: false,
+    progress: SL.progress.load(), confirmReset: false,
     pick: null, feedback: null, wrong: null, // level 1: the chip picked by tap or keyboard, the last message
     author: '', // the name on the one-page Theory of Change: the profile name, changed for that page only
     draft: first ? SL.player.toForm(SL.player.current) : null, errors: null, firstRun: first, // the profile form, as typed
     // Solutions revealed in this page only (never saved): one level by 7 clicks on the logo, every level by "greenchange".
-    reveal: { all: false, levels: [] }, revealOpen: true
+    reveal: { all: false, levels: [] }, revealOpen: true,
+    // The levels in progress or finished (resume.js); steps: the choices made in the level on screen, in order.
+    runs: SL.resume.load(), steps: [],
+    saved: null, // a level's saved run, offered on its mission screen: continue it or start again
+    after: null // the level an address asked for on a first visit, opened once the profile form is done
   };
   let shown = null;
   let focusHeading = false;
@@ -25,6 +31,10 @@
   let clicks = null; // the current series of clicks on the logo
   let typed = ''; // the last letters typed outside a text field
   let revealScroll = false;
+  let replaceAddress = false; // the next change of address replaces the current history entry instead of adding one
+  let ownStep = false; // a change of address made by the game itself, whose hashchange is still on its way
+  // Marks the history entries added by this page; after a reload they belong to an earlier page.
+  const PAGE = String(Date.now());
 
   function open(screen) {
     app.screen = screen;
@@ -47,6 +57,117 @@
     return `option:${linkId}:${option.id}`;
   }
 
+  // One of the player's choices in the level on screen, in order; render() or persist() saves it.
+  function note(...step) {
+    app.steps.push(step);
+  }
+
+  // Saves the level on screen once it has begun, so a reload or a later visit can play it again up to here.
+  function persist() {
+    if (app.levelId === null || !app.session || app.screen === 'mission') return;
+    const run = SL.resume.snapshot(app.session, app.steps, {
+      modal: app.modal, choice: app.reportChoice, author: app.screen === 'export' ? app.author : null, at: Date.now()
+    });
+    app.runs = SL.resume.put(app.runs, app.levelId, run);
+    SL.resume.save(app.runs);
+  }
+
+  // The saved run of a level goes when the player starts the level again; the stars stay.
+  function forget(levelId) {
+    app.runs = SL.resume.drop(app.runs, levelId);
+    SL.resume.save(app.runs);
+  }
+
+  /*
+   * Opens a level. how: 'mission' (its mission screen, which offers a saved run: continue it or start again),
+   * 'resume' (straight back to where the player was) or 'export' (the one-page Theory of Change, once finished).
+   * A saved run that no longer plays is dropped, and the level starts again from its mission.
+   */
+  function openLevel(levelId, how) {
+    const run = app.runs[levelId];
+    const restored = run ? SL.resume.replay(levelId, run) : null;
+    if (run && !restored) forget(levelId);
+    Object.assign(app, {
+      levelId, modal: null, reportChoice: null, confirmReset: false, pick: null, feedback: null, wrong: null, saved: null
+    });
+    if (!restored) {
+      app.session = SL.sim.getLevel(levelId).type === 'puzzle' ? SL.puzzle.start(levelId) : SL.game.start(levelId);
+      app.steps = [];
+      open('mission');
+      return;
+    }
+    Object.assign(app, { session: restored.session, steps: restored.steps, reportChoice: restored.choice });
+    app.author = restored.author === null ? SL.player.current.name : restored.author;
+    if (how === 'mission') {
+      app.saved = restored;
+      open('mission');
+      return;
+    }
+    const exported = how === 'export' && restored.done && SL.sim.getLevel(levelId).exportable;
+    app.modal = restored.modal;
+    open(exported ? 'export' : restored.screen);
+  }
+
+  // The address of what is on screen; null leaves it as it is (the profile form of a first visit).
+  function route() {
+    if (app.screen === 'setup') return app.firstRun ? null : SL.resume.address({ page: 'profile' });
+    if (app.levelId === null) return SL.resume.address({ page: 'menu' });
+    return SL.resume.address({ page: 'level', levelId: app.levelId, export: app.screen === 'export' });
+  }
+
+  /*
+   * Moving to another page adds an entry to the browser history, so Back and Forward work; going back to the page an
+   * entry came from steps back instead, so the history does not fill up with copies. An address the browser changed
+   * itself (start-up, Back, Forward, a typed address) only gets corrected in place.
+   */
+  function syncAddress() {
+    const replace = replaceAddress;
+    replaceAddress = false;
+    const want = route();
+    if (want === null || want === location.hash) return;
+    const state = history.state;
+    if (!replace && state && state.lightsOff === PAGE && state.prev === want) {
+      ownStep = true;
+      history.back();
+      return;
+    }
+    const entry = replace
+      ? { lightsOff: state && state.lightsOff === PAGE ? PAGE : null, prev: state ? state.prev : null }
+      : { lightsOff: PAGE, prev: location.hash };
+    try {
+      history[replace ? 'replaceState' : 'pushState'](entry, '', want || location.pathname + location.search);
+    } catch (e) {
+      // Some browsers refuse the history API on a page opened from a file; changing the # works everywhere.
+      ownStep = true;
+      if (replace) location.replace(want || '#');
+      else location.hash = want;
+    }
+  }
+
+  // Shows the page an address names, without adding to the history.
+  function follow(target) {
+    replaceAddress = true;
+    if (target.page === 'profile') {
+      actions.profile();
+    } else if (target.page === 'level') {
+      openLevel(target.levelId, target.export ? 'export' : 'resume');
+      render();
+    } else {
+      actions.menu();
+    }
+  }
+
+  // Once the profile form is done: the level an address asked for on a first visit, or the menu.
+  function leaveSetup() {
+    const target = app.after;
+    app.after = null;
+    // The form of a first visit has no address of its own, so what comes next takes the current one.
+    if (app.firstRun) replaceAddress = true;
+    Object.assign(app, { draft: null, errors: null, firstRun: false });
+    if (target) follow(target);
+    else actions.menu();
+  }
+
   const actions = {
     lang(next) {
       SL.i18n.setLang(next, true);
@@ -54,8 +175,8 @@
     },
     menu() {
       Object.assign(app, {
-        levelId: null, session: null, modal: null, reportChoice: null, confirmClear: false, pick: null, feedback: null, wrong: null,
-        draft: null, errors: null, firstRun: false
+        levelId: null, session: null, modal: null, reportChoice: null, confirmReset: false, pick: null, feedback: null, wrong: null,
+        draft: null, errors: null, firstRun: false, steps: [], saved: null
       });
       open('menu');
       render();
@@ -88,11 +209,11 @@
       }
       SL.player.save(profile);
       message = SL.i18n.t('setup.saved');
-      actions.menu();
+      leaveSetup();
     },
     skipProfile() {
       SL.player.save(SL.player.current);
-      actions.menu();
+      leaveSetup();
     },
     resetProfile() {
       Object.assign(app, { draft: SL.player.toForm(SL.player.DEFAULTS), errors: null });
@@ -113,15 +234,32 @@
     revealToggle(open) {
       app.revealOpen = open;
     },
+    // From the map, the menu or the end of the previous level: the mission screen, which offers a saved run.
     mission(levelId) {
-      const puzzle = SL.sim.getLevel(levelId).type === 'puzzle';
-      const session = puzzle ? SL.puzzle.start(levelId) : SL.game.start(levelId);
-      Object.assign(app, { levelId, session, modal: null, reportChoice: null, confirmClear: false, pick: null, feedback: null, wrong: null });
-      open('mission');
+      openLevel(levelId, 'mission');
       render();
+    },
+    // Straight back to where the player left a level (the menu's "Continue").
+    resume(levelId) {
+      openLevel(levelId, 'resume');
+      render();
+    },
+    // The mission screen of a saved level: on to where the player was, or to the end of a finished level.
+    continueRun() {
+      const saved = app.saved;
+      app.saved = null;
+      app.modal = saved.modal;
+      open(saved.screen);
+      render();
+    },
+    // The level from its start again: its saved run goes, the stars stay.
+    restart() {
+      forget(app.levelId);
+      actions.mission(app.levelId);
     },
     indicator(id) {
       SL.game.chooseIndicator(app.session, id);
+      note('indicator', id);
       render();
     },
     begin() {
@@ -137,13 +275,18 @@
       render();
     },
     play() {
+      note('play', app.session.selection.slice(), app.session.prediction);
       show(SL.game.play(app.session));
     },
     advance() {
+      note('advance');
       show(SL.game.advance(app.session));
     },
+    // The mark buttons change in place in the result dialog (turn.js), so there is no rebuild: the run is saved here.
     mark(id, value) {
-      SL.game.mark(app.session, id, value);
+      if (!SL.game.mark(app.session, id, value)) return;
+      note('mark', id, value);
+      persist();
     },
     close() {
       if (!app.modal) return;
@@ -153,6 +296,7 @@
         open('report');
       } else if (step === 'end') {
         remember(SL.game.finish(app.session));
+        note('finish');
         open('end');
       } else {
         focusHeading = true;
@@ -165,19 +309,23 @@
     },
     send() {
       SL.game.answerReport(app.session, app.reportChoice);
+      note('report', app.reportChoice);
       remember(SL.game.finish(app.session));
+      note('finish');
       open('end');
       render();
     },
-    retry() {
-      actions.mission(app.levelId);
-    },
     // Opening the full explanation of a quarter; nothing on screen changes.
     read() {
+      if (app.session.read) return;
       SL.game.read(app.session);
+      note('read');
+      persist();
     },
     diagnose(cause) {
+      const first = !app.session.diagnosis;
       const answer = SL.game.diagnose(app.session, cause);
+      if (first) note('diagnose', cause);
       const right = SL.data.rubric.causes.find((c) => c.id === app.session.result.cause);
       const { t, pick } = SL.i18n;
       message = answer.correct ? t('diagnosis.right', { cause: pick(right.name) }) : t('diagnosis.wrong', { cause: pick(right.name) });
@@ -197,6 +345,7 @@
     },
     author(name) {
       app.author = name;
+      persist();
     },
     print() {
       window.print();
@@ -213,18 +362,33 @@
       link.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     },
-    askClear() {
-      app.confirmClear = true;
-      focusKey = 'map:no';
+    askReset() {
+      app.confirmReset = true;
+      focusKey = 'reset:no';
       render();
     },
-    clear(confirmed) {
-      if (confirmed) {
-        app.progress = SL.progress.empty();
-        SL.progress.save(app.progress);
+    /*
+     * what: 'progress' (the stars and every level in progress), 'all' (the profile too, for another player) or null
+     * (no reset after all). The language stays; everything else starts again, the solutions revealed here included.
+     */
+    reset(what) {
+      app.confirmReset = false;
+      if (!what) {
+        focusKey = 'map:reset';
+        render();
+        return;
       }
-      app.confirmClear = false;
-      focusKey = 'menu:continue';
+      SL.resume.reset(what);
+      Object.assign(app, { progress: SL.progress.load(), runs: SL.resume.load(), reveal: { all: false, levels: [] }, revealOpen: true });
+      clicks = null;
+      typed = '';
+      message = SL.i18n.t('reset.done');
+      if (what === 'all') {
+        Object.assign(app, { draft: SL.player.toForm(SL.player.current), errors: null, firstRun: true });
+        open('setup');
+      } else {
+        focusKey = 'menu:continue';
+      }
       render();
     },
 
@@ -250,6 +414,7 @@
       app.feedback = { kind: 'drop', verdict };
       app.wrong = verdict.verdict === 'wrong' ? chipId : null;
       if (!['locked', 'full'].includes(verdict.verdict)) {
+        note('drop', chipId, slotId);
         app.pick = null;
         const left = SL.puzzle.remaining(app.session);
         if (verdict.verdict === 'chain') focusHeading = true;
@@ -261,6 +426,7 @@
     hint() {
       const chipId = SL.puzzle.hint(app.session);
       if (chipId) {
+        note('hint');
         Object.assign(app, { pick: chipId, feedback: { kind: 'hint', chip: chipId }, wrong: null });
         focusKey = `chip:${chipId}`;
         say();
@@ -269,17 +435,20 @@
     },
     answer(linkId, optionId) {
       const { correct } = SL.puzzle.choose(app.session, linkId, optionId);
+      note('answer', linkId, optionId);
       focusKey = correct ? `mark:${linkId}:solid` : openOption(linkId);
       render();
     },
     markLink(linkId, value) {
       SL.puzzle.mark(app.session, linkId, value);
+      note('mark', linkId, value);
       const next = SL.data.chain.links.find((l) => !app.session.marks[l.id]);
       focusKey = next ? openOption(next.id) : 'puzzle:finish';
       render();
     },
     finishPuzzle() {
       remember(SL.puzzle.finish(app.session));
+      note('finish');
       open('end');
       render();
     }
@@ -332,6 +501,8 @@
     const panel = revealScroll && !app.modal ? container.querySelector('.solution') : null;
     if (panel) panel.scrollIntoView({ block: 'start' });
     revealScroll = false;
+    persist();
+    syncAddress();
 
     if (message) {
       document.getElementById('live').textContent = message;
@@ -356,5 +527,27 @@
   });
   // The chart is drawn differently on phones; crossing that width redraws the screen.
   if (window.matchMedia) window.matchMedia('(max-width: 640px)').addEventListener('change', () => render());
-  render();
+  // Back, Forward or an address typed by hand: the page it names. On a first visit the profile form comes first.
+  window.addEventListener('hashchange', () => {
+    const target = SL.resume.parse(location.hash);
+    if (app.firstRun) {
+      app.after = target.page === 'level' ? target : null;
+      return;
+    }
+    // The game's own change of address has arrived: if the player moved on meanwhile, the address follows them.
+    if (ownStep) {
+      ownStep = false;
+      syncAddress();
+      return;
+    }
+    if (location.hash !== route()) follow(target);
+  });
+  // The address says where to start: a level, its one-page Theory of Change or the profile.
+  const start = SL.resume.parse(location.hash);
+  if (app.firstRun) {
+    app.after = start.page === 'level' ? start : null;
+    render();
+  } else {
+    follow(start);
+  }
 })(window);

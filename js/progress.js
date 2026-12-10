@@ -53,7 +53,11 @@
     return SL.storage.set(KEY, progress);
   }
 
-  SL.progress = { empty, clean, record, stars, played, next, load, save };
+  function clear() {
+    return SL.storage.remove(KEY);
+  }
+
+  SL.progress = { empty, clean, record, stars, played, next, load, save, clear };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = SL.progress;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -16,7 +16,17 @@
     const { t, pick } = SL.i18n;
     const next = SL.progress.next(app.progress);
     const nextLevel = next === null ? null : SL.sim.getLevel(next);
+    const run = SL.resume.latest(app.runs);
     const { name } = SL.player.current;
+    // The level left unfinished last comes first; then the first level not won yet.
+    let start = h('p', { class: 'lead' }, t('map.allDone'));
+    if (run) {
+      start = h('button', { class: 'btn', type: 'button', 'data-focus': 'menu:continue', onclick: () => act.resume(run.levelId) },
+        `▶ ${t('map.resume', { n: run.levelId, where: SL.ui.parts.place(run.levelId, run.run.where) })}`);
+    } else if (nextLevel) {
+      start = h('button', { class: 'btn', type: 'button', 'data-focus': 'menu:continue', onclick: () => act.mission(nextLevel.id) },
+        `▶ ${t('map.continue', { n: nextLevel.id, title: pick(nextLevel.title) })}`);
+    }
     return h('div', { class: 'screen menu' },
       SL.ui.parts.topbar(app, act),
       h('main', { class: 'stack' },
@@ -27,10 +37,7 @@
             name ? h('p', { class: 'hello' }, `👋 ${t('menu.hello', { name })}`) : null,
             h('p', { class: 'lead' }, t('app.intro')),
             h('p', { class: 'muted' }, t('app.course')),
-            nextLevel
-              ? h('button', { class: 'btn', type: 'button', 'data-focus': 'menu:continue', onclick: () => act.mission(nextLevel.id) },
-                `▶ ${t('map.continue', { n: nextLevel.id, title: pick(nextLevel.title) })}`)
-              : h('p', { class: 'lead' }, t('map.allDone'))),
+            start),
           who(act)),
         map(app, act),
         h('p', { class: 'note-light' }, t('app.illustrative'))));
@@ -61,31 +68,40 @@
     const stops = SL.data.levels.map((level) => {
       const stars = SL.progress.stars(progress, level.id);
       const played = SL.progress.played(progress, level.id);
+      const run = app.runs[level.id];
+      const started = Boolean(run && !run.done);
       const classes = ['stop'];
       if (level.id === next) classes.push('next');
+      let badge = null;
+      if (started) badge = h('span', { class: 'badge started' }, t('map.started'));
+      else if (level.id === next) badge = h('span', { class: 'badge' }, t('map.next'));
+      const label = t('map.open', { n: level.id, title: pick(level.title), stars });
       return h('li', { class: classes.join(' ') },
         h('button', {
           class: 'stop-btn', type: 'button', 'data-focus': `level:${level.id}`,
-          'aria-label': t('map.open', { n: level.id, title: pick(level.title), stars }), onclick: () => act.mission(level.id)
+          'aria-label': started ? `${label} ${t('map.startedLabel')}` : label, onclick: () => act.mission(level.id)
         },
           h('span', { class: 'num', 'aria-hidden': 'true' }, String(level.id)),
           h('span', { class: 'stop-title' }, pick(level.title)),
-          h('span', { class: 'stop-stars', 'aria-hidden': 'true' }, played ? '★'.repeat(stars) + '☆'.repeat(3 - stars) : t('map.new')),
-          level.id === next ? h('span', { class: 'badge' }, t('map.next')) : null));
+          played || !started
+            ? h('span', { class: 'stop-stars', 'aria-hidden': 'true' }, played ? '★'.repeat(stars) + '☆'.repeat(3 - stars) : t('map.new'))
+            : null,
+          badge));
     });
-    const anything = SL.data.levels.some((level) => SL.progress.played(progress, level.id));
     return h('section', { class: 'panel map-panel', 'aria-labelledby': 'map-title' },
       h('h2', { id: 'map-title' }, `🗺️ ${t('map.title')}`, h('small', null, t('map.total', { n: earned, max: 3 * SL.data.levels.length }))),
       SL.ui.drag.arrows(h('ol', { class: 'map' }, stops), '.stop-btn'),
       h('div', { class: 'map-foot' },
         h('p', { class: 'muted' }, t('map.saved')),
-        app.confirmClear
-          ? h('div', { class: 'confirm', role: 'group', 'aria-label': t('map.clearAsk') },
-            h('span', null, t('map.clearAsk')),
-            h('button', { class: 'btn ghost small', type: 'button', 'data-focus': 'map:yes', onclick: () => act.clear(true) }, t('map.clearYes')),
-            h('button', { class: 'btn ghost small', type: 'button', 'data-focus': 'map:no', onclick: () => act.clear(false) }, t('map.clearNo')))
-          : h('button', { class: 'btn ghost small', type: 'button', 'data-focus': 'map:clear', disabled: !anything, onclick: act.askClear },
-            `🗑 ${t('map.clear')}`)));
+        // Resetting asks what goes: the progress, or the profile too (for another player on the same browser).
+        app.confirmReset
+          ? h('div', { class: 'confirm', role: 'group', 'aria-label': t('reset.ask') },
+            h('span', null, t('reset.ask')),
+            h('button', { class: 'btn ghost small', type: 'button', 'data-focus': 'reset:progress', onclick: () => act.reset('progress') },
+              t('reset.progress')),
+            h('button', { class: 'btn ghost small', type: 'button', 'data-focus': 'reset:all', onclick: () => act.reset('all') }, t('reset.all')),
+            h('button', { class: 'btn ghost small', type: 'button', 'data-focus': 'reset:no', onclick: () => act.reset(null) }, t('reset.cancel')))
+          : h('button', { class: 'btn ghost small', type: 'button', 'data-focus': 'map:reset', onclick: act.askReset }, `↺ ${t('reset.button')}`)));
   }
 
   function miniCard(id) {
@@ -144,7 +160,20 @@
     }
     const open = puzzle ? [] : session.state.unlocked;
     const consult = (id) => SL.sim.getCard(id).kind === 'consult';
-    const waiting = Boolean(level.indicators) && !session.indicator;
+    // A level played before, in this browser: continue it (or see how it ended), or start it again.
+    const saved = app.saved;
+    const waiting = !saved && Boolean(level.indicators) && !session.indicator;
+    let buttons = [
+      h('button', { class: 'btn', type: 'button', 'data-focus': 'mission:start', disabled: waiting, onclick: act.begin }, `${t('mission.start')} ▶`)
+    ];
+    if (saved) {
+      buttons = [
+        h('button', { class: 'btn ghost', type: 'button', 'data-focus': 'mission:restart', onclick: act.restart },
+          `↻ ${saved.done ? t('end.retry') : t('mission.restart')}`),
+        h('button', { class: 'btn', type: 'button', 'data-focus': 'mission:continue', onclick: act.continueRun },
+          `${saved.done ? t('mission.result') : t('mission.resume', { where: SL.ui.parts.place(level.id, saved.where) })} ▶`)
+      ];
+    }
 
     return h('div', { class: 'screen mission' },
       SL.ui.parts.topbar(app, act, { level }),
@@ -162,11 +191,11 @@
           !puzzle && open.length < level.cards.length ? h('p', { class: 'muted' }, t('mission.locked')) : null,
           open.some(consult) ? h('h2', null, t('mission.actors')) : null,
           open.some(consult) ? h('ul', { class: 'mini-cards' }, open.filter(consult).map((id) => miniCard(id))) : null,
-          level.indicators ? indicatorChoice(session, act) : null,
+          level.indicators && !saved ? indicatorChoice(session, act) : null,
+          saved ? h('p', { class: 'note' }, saved.done ? `✓ ${t('mission.finished')}` : `⏸ ${t('mission.started')}`) : null,
           h('div', { class: 'actions' },
             h('button', { class: 'btn ghost', type: 'button', 'data-focus': 'mission:back', onclick: act.menu }, `◀ ${t('nav.back')}`),
-            h('button', { class: 'btn', type: 'button', 'data-focus': 'mission:start', disabled: waiting, onclick: act.begin },
-              `${t('mission.start')} ▶`)),
+            buttons),
           waiting ? h('p', { class: 'muted right' }, t('indicator.required')) : null)));
   }
 
@@ -326,7 +355,7 @@
     const { t } = SL.i18n;
     return h('div', { class: 'actions' },
       h('button', { class: 'btn ghost', type: 'button', 'data-focus': 'end:menu', onclick: act.menu }, t('end.menu')),
-      h('button', { class: next ? 'btn ghost' : 'btn', type: 'button', 'data-focus': 'end:retry', onclick: act.retry }, `↻ ${t('end.retry')}`),
+      h('button', { class: next ? 'btn ghost' : 'btn', type: 'button', 'data-focus': 'end:retry', onclick: act.restart }, `↻ ${t('end.retry')}`),
       next
         ? h('button', { class: 'btn', type: 'button', 'data-focus': 'end:next', onclick: () => act.mission(next) }, `${t('end.next')} ▶`)
         : null);

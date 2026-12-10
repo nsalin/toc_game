@@ -38,7 +38,18 @@
     }
   }
 
-  SL.storage = { get, set };
+  function remove(key) {
+    const storage = store();
+    if (!storage) return false;
+    try {
+      storage.removeItem(PREFIX + key);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  SL.storage = { get, set, remove };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = SL.storage;
 })(typeof window !== 'undefined' ? window : globalThis);

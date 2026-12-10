@@ -14,6 +14,7 @@ Lights Off is an educational game about the **Theory of Change** and saving ener
 
 - It runs in the browser, with nothing to install and no account: https://nsalin.github.io/toc_game/ (or double-click `index.html`).
 - 7 levels, about 30 minutes; in Romanian, English and Spanish (the 🌐 language menu in the top bar), on desktop, tablet and phone. The game opens in the browser’s language: Romanian or Spanish, otherwise English.
+- The game remembers where you are: a reload brings you back to the same quarter, and after closing the browser the menu offers to continue the level you started. Each level has its own address (for example https://nsalin.github.io/toc_game/#level-3). “Reset the game”, under the level map, clears the progress, or everything including the profile.
 - A Theory of Change starts from the end: first the impact you want, then the way to it. The chain has five links, **inputs → activities → outputs → outcomes → impact**, and between the links sit **assumptions**: some depend on us and are solid, others depend on people and are fragile (course C4).
 
 | Theory of Change | In the game |
@@ -303,4 +304,4 @@ For teachers, for a presentation, or when you are stuck, the solutions can be sh
 - At most 1.5 seconds may pass between two clicks. On the menu, the clicks unlock nothing.
 - The “Level N solution” panel appears above the level: the plan by quarter, with the cards, the right prediction and the energy use after each quarter, the result, how to mark the assumptions and what the top grade takes. In level 1: where each chip goes and the answers about the assumptions. The figures come from the game engine itself, for the plan played from the start of the level.
 - A click on its title folds the panel, and it is never printed.
-- Nothing is saved: reloading the page (refresh) hides the solutions again. To see them again, repeat the steps.
+- The solutions are never saved: reloading the page (refresh) hides them again, although the level you were in stays. To see them again, repeat the steps.

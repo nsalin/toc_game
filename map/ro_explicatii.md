@@ -14,6 +14,7 @@ Lights Off e un joc educațional despre **Teoria Schimbării** și economisirea 
 
 - Se joacă în browser, fără instalare și fără cont: https://nsalin.github.io/toc_game/ (sau cu dublu-clic pe `index.html`).
 - 7 niveluri, cam 30 de minute; în română, engleză și spaniolă (meniul de limbă 🌐 din bara de sus), pe calculator, tabletă și telefon. Jocul se deschide în limba browserului: română sau spaniolă, altfel engleză.
+- Jocul ține minte unde ai rămas: la refresh revii în același trimestru, iar dacă închizi browserul, meniul îți oferă să continui nivelul început. Fiecare nivel are adresa lui (de exemplu https://nsalin.github.io/toc_game/#level-3). „Resetează jocul”, sub harta nivelurilor, șterge progresul sau tot, inclusiv profilul.
 - Teoria Schimbării pornește de la capăt: întâi impactul dorit, apoi drumul până la el. Lanțul are cinci verigi, **resurse → activități → rezultate directe → rezultate → impact**, iar între verigi stau **ipoteze**: unele depind de noi și sunt solide, altele depind de oameni și sunt fragile (cursul C4).
 
 | Teoria Schimbării | În joc |
@@ -303,4 +304,4 @@ Pentru profesori, pentru o prezentare sau dacă te-ai blocat, soluțiile se pot 
 - Între două clicuri pot trece cel mult 1,5 secunde. În meniu, clicurile nu deblochează nimic.
 - Panoul „Soluția nivelului N” apare deasupra nivelului: planul pe trimestre, cu cărțile, predicția corectă și consumul după fiecare trimestru, rezultatul, cum marchezi ipotezele și ce îți trebuie pentru nota maximă. La nivelul 1: unde merge fiecare cartonaș și răspunsurile despre ipoteze. Cifrele le calculează chiar motorul jocului, pentru planul jucat de la începutul nivelului.
 - Panoul se strânge cu un clic pe titlu și nu apare la tipărire.
-- Nimic nu se salvează: după reîncărcarea paginii (refresh), soluțiile dispar. Ca să le vezi din nou, repeți pașii.
+- Soluțiile nu se salvează: după reîncărcarea paginii (refresh) dispar, deși nivelul în care erai rămâne. Ca să le vezi din nou, repeți pașii.

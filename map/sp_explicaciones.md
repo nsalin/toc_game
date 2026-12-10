@@ -14,6 +14,7 @@ Lights Off es un juego educativo sobre la **Teoría del Cambio** y el ahorro de 
 
 - Se juega en el navegador, sin instalar nada y sin cuenta: https://nsalin.github.io/toc_game/ (o con doble clic en `index.html`).
 - 7 niveles, unos 30 minutos; en rumano, inglés y español (el menú de idioma 🌐 de la barra superior), en ordenador, tableta y móvil. El juego se abre en el idioma del navegador: español o rumano; si no, inglés. En esta guía, los textos de pantalla aparecen **en negrita**, tal como se ven en español.
+- El juego recuerda dónde te quedaste: al recargar la página vuelves al mismo trimestre y, si cierras el navegador, el menú te ofrece seguir con el nivel empezado. Cada nivel tiene su propia dirección (por ejemplo, https://nsalin.github.io/toc_game/#level-3). **Reiniciar el juego**, debajo del mapa de niveles, borra el progreso o todo, también el perfil.
 - La Teoría del Cambio empieza por el final: primero el impacto que se quiere lograr y después el camino hasta él. La cadena tiene cinco eslabones, **Insumos → Actividades → Productos → Resultados → Impacto**, y entre los eslabones hay **supuestos**: algunos dependen de nosotros y son sólidos; otros dependen de las personas y son frágiles (curso C4).
 
 | Teoría del Cambio | En el juego |
@@ -303,4 +304,4 @@ Para el profesorado, para una presentación o si te atascas, las soluciones se p
 - Entre dos clics pueden pasar como mucho 1,5 segundos. En el menú, los clics no desbloquean nada.
 - El panel **Solución del nivel N** aparece encima del nivel: el plan por trimestres, con las cartas, la predicción correcta y el consumo después de cada trimestre, el resultado, cómo marcar los supuestos y qué hace falta para la nota máxima. En el nivel 1: dónde va cada ficha y las respuestas sobre los supuestos. Las cifras las calcula el propio motor del juego, para el plan jugado desde el inicio del nivel.
 - El panel se pliega con un clic en su título y no se imprime.
-- No se guarda nada: al recargar la página, las soluciones desaparecen. Para volver a verlas, repite los pasos.
+- Las soluciones no se guardan: al recargar la página desaparecen, aunque el nivel en el que estabas se queda. Para volver a verlas, repite los pasos.

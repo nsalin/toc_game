@@ -79,6 +79,13 @@
     return q <= level.quarters ? t('name.quarter', { n: q }) : t('name.maintenance', { n: q - level.quarters });
   }
 
+  // Where a saved level stands (resume.js): "trimestrul 3", "lanțul", "raportul"; the level title if unknown.
+  function place(levelId, where) {
+    const level = SL.sim.getLevel(levelId);
+    if (typeof where === 'number') return quarterName(level, where);
+    return where ? SL.i18n.t(`where.${where}`) : SL.i18n.pick(level.title);
+  }
+
   function capital(text) {
     return text.charAt(0).toUpperCase() + text.slice(1);
   }
@@ -158,7 +165,7 @@
   }
 
   SL.ui.parts = {
-    ICONS, LEVER_COLOR, cardTitle, cardShort, chipText, profileName, sourceName, actorCard, actorName, quarterLabel, quarterName, capital,
+    ICONS, LEVER_COLOR, cardTitle, cardShort, chipText, profileName, sourceName, actorCard, actorName, quarterLabel, quarterName, place, capital,
     eventText, missionText, levelFacts, stars, topbar
   };
 })(window);

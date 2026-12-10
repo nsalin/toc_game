@@ -20,9 +20,11 @@ In levels 6 and 7 you can consult the people on campus (the students, the techni
 
 When you lose a level, you first choose why you think it did not work, then you see what the game shows. From level 2 on, the end screen also shows what your result would mean for the campus in your profile over a year: MWh, money and tonnes of CO₂e (an illustrative estimate; the emission factor is that of electricity generated in Romania in 2023, from the European Environment Agency). Each level grades you on the criteria of the 0–3 rubric it can observe. In level 7 you can open your Theory of Change on one page: print it, save it as a PDF from the browser or download it as text.
 
-Stuck, or showing the game to a class? The game hides a shortcut to the solutions; the game map explains it, at the end of each file. Nothing is saved: reloading the page hides the solutions again.
+Stuck, or showing the game to a class? The game hides a shortcut to the solutions; the game map explains it, at the end of each file. The solutions are never saved: reloading the page hides them again.
 
-The chosen language, the stars won and the profile stay in this browser only (localStorage) and are never sent anywhere. Progress is cleared on the map with “Clear progress”; the profile goes back to the game’s values from “Edit profile”, with “Game values”. The name on the export page comes from the profile; what you change there stays on that page only.
+The game remembers where you are. A reload brings you back to the same quarter, with the cards you picked and the result window if it was open. Each page has its own address (`…/toc_game/#level-3`), so the browser’s Back and Forward move between the menu and the levels, and a link can open a level directly. Every level you start is saved: the menu offers to continue the one you left last, the map marks the levels in progress, and a level’s mission screen lets you continue it or start over (the stars you won stay). A finished level keeps its result, so the one-page Theory of Change of level 7 can be opened again without replaying it.
+
+The chosen language, the stars won, the levels played and the profile stay in this browser only (localStorage) and are never sent anywhere. “Reset the game”, under the level map, clears either the progress (stars and levels played) or everything, profile included, for another player; the language stays. The profile goes back to the game’s values from “Edit profile”, with “Game values”. The name on the export page comes from the profile; what you change there is kept for that page only.
 
 ## Running the tests
 
@@ -42,7 +44,7 @@ map/         the game map, one file per language: the concept, the rules and the
 css/         the styles, including the tablet, phone and print layouts
 js/data/     the student groups, the cards (with their assumptions), the levels, the level 1 chain, the events, the GreenToC rubric (rubric.js) and the hidden solutions (solutions.js), in Romanian, English and Spanish
 js/engine/   the simulation (sim.js), the explanations (explain.js), the score, rubric and diagnosis (score.js) and the level 1 puzzle (puzzle.js), with no DOM
-js/          the interface texts and the number and money formats (i18n.js), saved settings (storage.js), a playthrough (game.js), progress (progress.js), the player profile (player.js), the one-page export (export.js), the hidden solutions (solution.js) and the application (main.js)
+js/          the interface texts and the number and money formats (i18n.js), saved settings (storage.js), a playthrough (game.js), progress (progress.js), the player profile (player.js), the one-page export (export.js), the hidden solutions (solution.js), the saved levels, page addresses and reset (resume.js) and the application (main.js)
 js/ui/       the screens (profile, map, mission, quarter, result, report, puzzle, level end, export), the solution panel and drag and drop
 tests/       the tests (node --test)
 tools/       the solver, which tries every way to play a level, and the balance report

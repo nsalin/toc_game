@@ -133,6 +133,7 @@ test('every interface text the code asks for exists', () => {
   for (const level of data.levels) for (const option of level.report ? level.report.options : []) used.add(`why.report.${option.id}`);
   for (const score of [0, 1, 2, 3]) used.add(`why.causal${score}`);
   for (const cause of data.rubric.causes) used.add(`diagnosis.why.${cause.id}`);
+  for (const where of SL.resume.PLACES) used.add(`where.${where}`);
 
   const missing = [...used].filter((key) => !(key in i18n.strings.ro));
   assert.deepEqual(missing, []);

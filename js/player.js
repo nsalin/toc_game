@@ -146,6 +146,12 @@
     return SL.storage.set(KEY, current);
   }
 
+  // For another player: the game's values again, and the profile form is asked for as on a first visit.
+  function forget() {
+    use(null);
+    return SL.storage.remove(KEY);
+  }
+
   // The university as typed, or "Universitatea X" in the current language.
   function university() {
     return current.university || SL.i18n.t('player.university');
@@ -161,7 +167,7 @@
 
   SL.player = {
     DEFAULTS, RANGES, CO2_FACTOR, MWH_PER_STUDENT: BASE_MWH / BASE,
-    clean, parseWhole, parseDecimal, toForm, fromForm, scale, grow, output, groups, mwh, impact, university, use, save, saved,
+    clean, parseWhole, parseDecimal, toForm, fromForm, scale, grow, output, groups, mwh, impact, university, use, save, saved, forget,
     get current() {
       return current;
     }
