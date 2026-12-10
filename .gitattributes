@@ -1,0 +1,5 @@
+# Line endings are normalised to LF in the repository; each machine checks them out its own way (core.autocrlf).
+* text=auto
+*.png binary
+*.gif binary
+*.ico binary

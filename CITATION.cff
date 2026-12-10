@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use Lights Off in teaching or research, please cite it as below."
+type: software
+title: "Lights Off: an educational game about the Theory of Change and saving energy on campus"
+abstract: >-
+  A browser game in Romanian, English and Spanish, built on the course "Transformarea Verde"
+  of the Erasmus+ project GreenToC. Players plan a campaign to cut a university's electricity use,
+  predict how three groups of students react, test their assumptions and write their Theory of Change on one page.
+authors:
+  - given-names: Alin-Stelian
+    family-names: Nițu
+version: 0.4.0
+date-released: 2026-12-10
+url: "https://nsalin.github.io/toc_game/"
+repository-code: "https://github.com/nsalin/toc_game"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - Theory of Change
+  - serious game
+  - energy saving
+  - behaviour change
+  - sustainability
+  - higher education
+  - Erasmus+
+  - GreenToC

@@ -1,0 +1,15 @@
+# Lights Off · Dependabot: weekly updates of the development tools (npm) and of the actions used by the tests.
+# The game itself has no dependencies.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      dev-tools:
+        patterns: ['*']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
