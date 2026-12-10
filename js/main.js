@@ -14,12 +14,17 @@
     progress: SL.progress.load(), confirmClear: false,
     pick: null, feedback: null, wrong: null, // level 1: the chip picked by tap or keyboard, the last message
     author: '', // the name on the one-page Theory of Change: the profile name, changed for that page only
-    draft: first ? SL.player.toForm(SL.player.current) : null, errors: null, firstRun: first // the profile form, as typed
+    draft: first ? SL.player.toForm(SL.player.current) : null, errors: null, firstRun: first, // the profile form, as typed
+    // Solutions revealed in this page only (never saved): one level by 7 clicks on the logo, every level by "greenchange".
+    reveal: { all: false, levels: [] }, revealOpen: true
   };
   let shown = null;
   let focusHeading = false;
   let focusKey = null;
   let message = '';
+  let clicks = null; // the current series of clicks on the logo
+  let typed = ''; // the last letters typed outside a text field
+  let revealScroll = false;
 
   function open(screen) {
     app.screen = screen;
@@ -92,6 +97,21 @@
     resetProfile() {
       Object.assign(app, { draft: SL.player.toForm(SL.player.DEFAULTS), errors: null });
       render();
+    },
+    // Seven quick clicks on the logo during a level reveal that level's solution, until the page is reloaded.
+    logo() {
+      clicks = SL.solution.click(clicks, Date.now());
+      if (!clicks.unlocked) return;
+      clicks = null;
+      if (app.levelId === null || SL.ui.solution.revealed(app)) return;
+      app.reveal.levels.push(app.levelId);
+      app.revealOpen = true;
+      message = SL.i18n.t('reveal.unlocked', { n: app.levelId });
+      revealScroll = true;
+      render();
+    },
+    revealToggle(open) {
+      app.revealOpen = open;
     },
     mission(levelId) {
       const puzzle = SL.sim.getLevel(levelId).type === 'puzzle';
@@ -308,6 +328,10 @@
     focusHeading = false;
     focusKey = null;
     shown = app.screen;
+    // A solution revealed just now is scrolled into view, wherever the player was on the page.
+    const panel = revealScroll && !app.modal ? container.querySelector('.solution') : null;
+    if (panel) panel.scrollIntoView({ block: 'start' });
+    revealScroll = false;
 
     if (message) {
       document.getElementById('live').textContent = message;
@@ -316,6 +340,19 @@
   }
 
   SL.app = { state: app, actions, render };
+  // Typing the secret word outside a text field reveals the solution of every level, until the page is reloaded.
+  document.addEventListener('keydown', (event) => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.key.length !== 1) return;
+    if (event.target.closest && event.target.closest('input, textarea, select, [contenteditable]')) return;
+    const next = SL.solution.typed(typed, event.key);
+    typed = next.buffer;
+    if (!next.unlocked || app.reveal.all) return;
+    app.reveal.all = true;
+    app.revealOpen = true;
+    message = SL.i18n.t('reveal.unlockedAll');
+    revealScroll = app.levelId !== null;
+    render();
+  });
   // The chart is drawn differently on phones; crossing that width redraws the screen.
   if (window.matchMedia) window.matchMedia('(max-width: 640px)').addEventListener('change', () => render());
   render();

@@ -210,6 +210,7 @@
       SL.ui.parts.topbar(app, act, { level, stats: stats(session) }),
       h('main', { class: 'board' },
         h('h1', { class: 'sr-only' }, `${t('menu.level', { n: level.id })} · ${pick(level.title)}`),
+        SL.ui.solution.panel(app, act),
         SL.ui.toc(session),
         h('div', { class: 'middle' }, SL.ui.chart.panel(session, { next: true }), people(session)),
         h('div', { class: 'hand' }, hand(session, act), action(session, act))));

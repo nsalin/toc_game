@@ -39,6 +39,12 @@
     return `${card.icon} ${SL.i18n.pick(card.short)}`;
   }
 
+  // A level 1 chip; the budget chip shows its amount in the player's currency.
+  function chipText(id) {
+    const chip = SL.puzzle.chip(id);
+    return SL.i18n.pick(chip.text, chip.budget ? { budget: SL.i18n.money(chip.budget) } : null);
+  }
+
   function profileName(id) {
     const profile = SL.data.profiles.find((p) => p.id === id);
     return `${profile.icon} ${SL.i18n.pick(profile.name)}`;
@@ -111,28 +117,34 @@
     return h('p', { class: 'stars', role: 'img', 'aria-label': SL.i18n.t('end.stars', { n }) }, '★'.repeat(n) + '☆'.repeat(3 - n));
   }
 
+  // Each language under its own name, so it can be found whatever language is on screen.
+  const LANG_NAMES = { ro: 'Română', en: 'English', es: 'Español' };
+
   function topbar(app, act, options) {
-    const { t, pick, lang } = SL.i18n;
+    const { t, pick, lang, LANGS } = SL.i18n;
     const { level, stats } = options || {};
-    const other = lang === 'ro' ? 'en' : 'ro';
+    const reveal = app.reveal || { all: false };
     return h('header', { class: 'topbar' },
-      h('div', { class: 'brand' },
+      // Seven quick clicks on the brand, during a level, show that level's solution (main.js: actions.logo).
+      h('div', { class: 'brand', onclick: act.logo },
         h('div', { class: 'logo', 'aria-hidden': 'true' }, '💡'),
         h('div', null, h('b', null, 'Lights Off'), h('small', null, t('app.subtitle')))),
       level ? h('div', { class: 'level-pill' }, `${t('menu.level', { n: level.id })} · ${pick(level.title)}`) : null,
       stats ? h('div', { class: 'stats' }, stats) : null,
       h('nav', { class: 'tools', 'aria-label': t('nav.label') },
+        reveal.all ? h('span', { class: 'reveal-badge', role: 'img', 'aria-label': t('reveal.badge'), title: t('reveal.badge') }, '🔓') : null,
         app.screen === 'menu'
           ? null
           : h('button', { class: 'tool', type: 'button', 'data-focus': 'nav:menu', onclick: act.menu }, `☰ ${t('nav.menu')}`),
-        h('button', {
-          class: 'tool', type: 'button', lang: other, 'data-focus': 'nav:lang', 'aria-label': t('lang.switchLabel'),
-          onclick: () => act.lang(other)
-        }, t('lang.switch'))));
+        h('div', { class: 'langs', role: 'group', 'aria-label': t('lang.label') },
+          LANGS.map((code) => h('button', {
+            class: code === lang ? 'tool lang on' : 'tool lang', type: 'button', lang: code, 'aria-pressed': String(code === lang),
+            'aria-label': LANG_NAMES[code], 'data-focus': `nav:lang:${code}`, onclick: () => act.lang(code)
+          }, code.toUpperCase())))));
   }
 
   SL.ui.parts = {
-    ICONS, LEVER_COLOR, cardTitle, cardShort, profileName, sourceName, actorCard, actorName, quarterLabel, quarterName, capital,
+    ICONS, LEVER_COLOR, cardTitle, cardShort, chipText, profileName, sourceName, actorCard, actorName, quarterLabel, quarterName, capital,
     eventText, missionText, levelFacts, stars, topbar
   };
 })(window);

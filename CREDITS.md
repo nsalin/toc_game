@@ -8,7 +8,7 @@ Lights Off e construit pe materiale de curs și pe studii publicate. Le citez ai
 
 ## Proiectul Erasmus+ GreenToC
 
-- Timotheou, S. (IRESET). Modulul 2, *Theory of Change*: grila 0–3 (mini-rubrica de evaluare), lista pentru o Teorie a Schimbării credibilă, cele 5 motive pentru care eșuează proiectele bune și cele 8 principii. În joc, descrierile grilei și întrebările listei apar în engleză, ca în original, și în traducerea autorului în română.
+- Timotheou, S. (IRESET). Modulul 2, *Theory of Change*: grila 0–3 (mini-rubrica de evaluare), lista pentru o Teorie a Schimbării credibilă, cele 5 motive pentru care eșuează proiectele bune și cele 8 principii. În joc, descrierile grilei și întrebările listei apar în engleză, ca în original, și în traducerea autorului în română și spaniolă.
 - GreenToC, Modulul 3, Lecția 3, *Predictive Maintenance and AI in Energy Management*: mentenanța reactivă, preventivă și predictivă.
 - Newsletterele proiectului: „Listen first. Design second.” și „Start with the impact. Work backwards to the change.”
 - greentoc.eu: paginile Framework și Project.

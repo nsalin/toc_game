@@ -8,6 +8,7 @@ const files = [
   'data/levels.js',
   'data/chain.js',
   'data/rubric.js',
+  'data/solutions.js',
   'engine/sim.js',
   'engine/explain.js',
   'engine/score.js',
@@ -17,7 +18,8 @@ const files = [
   'game.js',
   'progress.js',
   'player.js',
-  'export.js'
+  'export.js',
+  'solution.js'
 ];
 
 for (const file of files) require(path.join(__dirname, '..', 'js', file));

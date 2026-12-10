@@ -16,15 +16,13 @@ function walk(value, path, visit) {
 
 const placeholders = (text) => (text.match(/\{\w+\}/g) || []).sort().join(' ');
 
-test('every text exists in Romanian and in English, with the same placeholders', () => {
+test('every text exists in every language, with the same placeholders', () => {
   const problems = [];
   walk(data, 'data', (value, path) => {
     if (!('ro' in value) && !('en' in value)) return;
-    for (const lang of ['ro', 'en']) {
+    for (const lang of i18n.LANGS) {
       if (typeof value[lang] !== 'string' || !value[lang].trim()) problems.push(`${path}.${lang} is missing`);
-    }
-    if (typeof value.ro === 'string' && typeof value.en === 'string' && placeholders(value.ro) !== placeholders(value.en)) {
-      problems.push(`${path}: placeholders differ`);
+      else if (typeof value.ro === 'string' && placeholders(value[lang]) !== placeholders(value.ro)) problems.push(`${path}.${lang}: placeholders differ`);
     }
   });
   assert.deepEqual(problems, []);
@@ -103,12 +101,15 @@ test('every actor a level depends on can be consulted in it, and every answer to
   }
 });
 
-test('the interface texts exist in both languages, with the same placeholders', () => {
-  const { ro, en } = i18n.strings;
-  assert.deepEqual(Object.keys(en).sort(), Object.keys(ro).sort());
-  for (const key of Object.keys(ro)) {
-    assert.ok(ro[key].trim() && en[key].trim(), `${key} is empty`);
-    assert.equal(placeholders(en[key]), placeholders(ro[key]), `${key}: placeholders differ`);
+test('the interface texts exist in every language, with the same placeholders', () => {
+  const { ro } = i18n.strings;
+  for (const lang of i18n.LANGS) {
+    const texts = i18n.strings[lang];
+    assert.deepEqual(Object.keys(texts).sort(), Object.keys(ro).sort(), lang);
+    for (const key of Object.keys(ro)) {
+      assert.ok(texts[key].trim(), `${lang}: ${key} is empty`);
+      assert.equal(placeholders(texts[key]), placeholders(ro[key]), `${lang}: ${key}: placeholders differ`);
+    }
   }
 });
 
@@ -142,6 +143,8 @@ test('numbers, money and signs follow each language', () => {
   assert.deepEqual([i18n.num(13000), i18n.signed(-1.62, 1), i18n.signed(0.04, 1), i18n.money(1500)], ['13.000', '−1,6', '0,0', '1.500\u00a0€']);
   i18n.setLang('en');
   assert.deepEqual([i18n.num(13000), i18n.signed(2.5, 1), i18n.money(1500)], ['13,000', '+2.5', '€1,500']);
+  i18n.setLang('es');
+  assert.deepEqual([i18n.num(13000), i18n.signed(-1.62, 1), i18n.count(40), i18n.money(1500)], ['13.000', '−1,6', '40', '1.500\u00a0€']);
   i18n.setLang('ro');
 });
 

@@ -8,8 +8,7 @@
   const { h } = SL.ui.dom;
 
   function chipText(id) {
-    const chip = SL.puzzle.chip(id);
-    return SL.i18n.pick(chip.text, chip.budget ? { budget: SL.i18n.money(chip.budget) } : null);
+    return SL.ui.parts.chipText(id);
   }
 
   function slotName(id) {
@@ -159,6 +158,7 @@
         h('section', { class: 'panel mission-strip' },
           h('span', { class: 'ic', 'aria-hidden': 'true' }, '🏫'),
           h('p', null, h('b', null, `${t('mission.label')}: `), SL.ui.parts.missionText(level))),
+        SL.ui.solution.panel(app, act),
         h('p', { class: 'backward' }, h('span', null, `◀ ${t('puzzle.backward')}`)),
         chain(session, app, step === 'chain' ? act : null),
         step === 'chain' ? pool(session, app, act) : assumptions(session, act)));

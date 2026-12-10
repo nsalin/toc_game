@@ -1,50 +1,57 @@
 # Lights Off
 
-Joc educațional despre Teoria Schimbării și economisirea energiei în campus, construit pe cursul „Transformarea Verde” (proiectul Erasmus+ GreenToC).
+An educational game about the Theory of Change and saving energy on campus, built on the course “Transformarea Verde” (Green Transformation) of the Erasmus+ project GreenToC.
 
-> **Stare:** versiune de test. Toate cele 7 niveluri se joacă în browser, în română și în engleză, pe calculator, tabletă și telefon, cu profilul jucătorului, diagnosticul „De ce n-a mers?”, impactul pe campusul tău, nota pe grila 0–3 a GreenToC și exportul Teoriei Schimbării pe o pagină. Urmează testarea cu colegi și recitirea textelor.
+> **Status:** test version. All 7 levels play in the browser, in Romanian, English and Spanish, on desktop, tablet and phone, with the player profile, the “Why didn’t it work?” diagnosis, the impact on your campus, the grade on the GreenToC 0–3 rubric and the one-page Theory of Change. Next: testing with classmates and proofreading the texts.
 
-## Cum joci
+**Play online:** https://nsalin.github.io/toc_game/
 
-Deschide `index.html` în browser, cu dublu-clic. Nu ai nevoie de server și nici de internet. Limba se alege după browser și se schimbă din butonul RO/EN.
+**Game map:** the concept, what the game is for and the checked solution of every level, one file per language (they contain the answers): [Română](map/ro_explicatii.md) · [English](map/en_explanations.md) · [Español](map/sp_explicaciones.md).
 
-La prima deschidere îți completezi profilul (toate câmpurile sunt opționale; „Sari peste” păstrează valorile din joc): numele, facultatea și grupa, universitatea, numărul de studenți, consumul de electricitate pe an, prețul pe kWh și moneda (€ sau lei). Jocul le folosește în texte, în cifrele afișate (studenți, afișe, becuri, săli), în raportul pentru rector și pe pagina de export. Bugetele, țintele și efectele rămân aceleași, deci dificultatea nu se schimbă; în lei, sumele se afișează la cursul rotunjit 1 € = 5 lei. Profilul se modifică din meniu, cu „Modifică profilul”.
+## How to play
 
-Toate nivelurile se pot juca oricând; harta propune primul nivel încă necâștigat. În nivelul 1 tragi cartonașele în lanț cu mouse-ul sau cu degetul, ori atingi un cartonaș și apoi veriga; din tastatură folosești Tab, Enter și săgețile.
+Play online, or open `index.html` in a browser with a double-click. No server is needed; opened from the file, the game also works offline. The language follows the browser (Romanian or Spanish, otherwise English) and can be changed with the RO/EN/ES buttons in the top bar.
 
-În nivelurile 6 și 7 poți consulta actorii campusului (studenții, personalul tehnic, paznicii și femeile de serviciu, conducerea). Consultarea e gratuită, dar ocupă unul dintre cele 2 locuri ale trimestrului și contează doar dacă vine la timp.
+On first launch you fill in your profile (every field is optional; “Skip” keeps the game’s values): your name, faculty and group, university, number of students, yearly electricity use, price per kWh and currency (€ or lei). The game uses them in its texts, in the figures it shows (students, posters, bulbs, rooms), in the report to the rector and on the export page. Budgets, goals and effects stay the same, so the difficulty does not change; in lei, amounts are shown at the rounded rate of €1 = 5 lei. You can change the profile from the menu with “Edit profile”.
 
-Când pierzi un nivel, alegi întâi de ce crezi că n-a mers, apoi vezi ce arată jocul. De la nivelul 2, finalul arată și ce ar însemna rezultatul tău pe campusul din profil, într-un an: MWh, bani și tone de CO₂e (estimare ilustrativă; factorul de emisie e cel al electricității produse în România în 2023, după Agenția Europeană de Mediu). Fiecare nivel îți dă nota pe criteriile din grila 0–3 pe care le poate observa. La nivelul 7 poți deschide Teoria ta a Schimbării pe o pagină: o tipărești, o salvezi ca PDF din browser sau o descarci drept text.
+Every level can be played at any time; the map suggests the first level not yet won. In level 1 you drag the chips into the chain with the mouse or a finger, or tap a chip and then a link; with the keyboard, use Tab, Enter and the arrow keys.
 
-Limba aleasă, stelele câștigate și profilul rămân doar în acest browser (localStorage) și nu sunt trimise nicăieri. Progresul se șterge de pe hartă, cu butonul „Șterge progresul”; profilul se golește din „Modifică profilul”, cu „Valorile din joc”. Numele de pe pagina de export vine din profil; ce schimbi acolo rămâne doar pe pagină.
+In levels 6 and 7 you can consult the people on campus (the students, the technical staff, the guards and cleaners, the management). Consulting is free, but it takes one of the quarter’s 2 slots and only counts if it comes in time.
 
-## Cum rulezi testele
+When you lose a level, you first choose why you think it did not work, then you see what the game shows. From level 2 on, the end screen also shows what your result would mean for the campus in your profile over a year: MWh, money and tonnes of CO₂e (an illustrative estimate; the emission factor is that of electricity generated in Romania in 2023, from the European Environment Agency). Each level grades you on the criteria of the 0–3 rubric it can observe. In level 7 you can open your Theory of Change on one page: print it, save it as a PDF from the browser or download it as text.
 
-Ai nevoie doar de Node.js 20 sau mai nou. Proiectul nu are dependențe.
+Stuck, or showing the game to a class? The game hides a shortcut to the solutions; the game map explains it, at the end of each file. Nothing is saved: reloading the page hides the solutions again.
 
-```text
-npm test                    testele unitare, testele datelor și verificările solverului
-npm run balance             raportul de echilibrare pentru nivelurile 2–7 (nivelul 7, pe un eșantion de 20.000 de jocuri)
-node tools/balance.js 3 4   raportul doar pentru nivelurile 3 și 4
-```
+The chosen language, the stars won and the profile stay in this browser only (localStorage) and are never sent anywhere. Progress is cleared on the map with “Clear progress”; the profile goes back to the game’s values from “Edit profile”, with “Game values”. The name on the export page comes from the profile; what you change there stays on that page only.
 
-## Structura
+## Running the tests
+
+You only need Node.js 20 or newer. The project has no dependencies.
 
 ```text
-index.html   pagina jocului; încarcă scripturile în ordine
-css/         stilurile, inclusiv variantele pentru tabletă, telefon și tipar
-js/data/     profilurile, cărțile (cu ipotezele lor), nivelurile, lanțul din nivelul 1, evenimentele și grila GreenToC (rubric.js), în română și engleză
-js/engine/   simularea (sim.js), explicațiile (explain.js), scorul, grila și diagnosticul (score.js) și puzzle-ul din nivelul 1 (puzzle.js), fără DOM
-js/          textele interfeței și formatul banilor (i18n.js), setările salvate (storage.js), partida (game.js), progresul (progress.js), profilul jucătorului (player.js), exportul pe o pagină (export.js), aplicația (main.js)
-js/ui/       ecranele (profilul, harta, misiunea, tura, rezultatul, raportul, puzzle-ul, finalul de nivel, exportul) și drag-and-drop-ul
-tests/       testele (node --test)
-tools/       solverul, care încearcă toate felurile de a juca un nivel, și raportul de echilibrare
+npm test                    unit tests, data tests and solver checks
+npm run balance             the balance report for levels 2–7 (level 7 on a sample of 20,000 games)
+node tools/balance.js 3 4   the report for levels 3 and 4 only
 ```
 
-Scripturile sunt clasice, nu module ES, ca jocul să meargă și deschis direct din fișier (`file://`).
+## Structure
 
-Cifrele din cărți sunt ilustrative: din studii luăm doar direcția efectelor, iar sursa stă lângă fiecare carte. Grila 0–3, lista pentru o Teorie a Schimbării credibilă, cele 5 cauze și cele 8 principii vin din Modulul 2 GreenToC (Stella Timotheou, IRESET) și din cursul C4.
+```text
+index.html   the game page; loads the scripts in order
+map/         the game map, one file per language: the concept, the rules and the checked solutions
+css/         the styles, including the tablet, phone and print layouts
+js/data/     the student groups, the cards (with their assumptions), the levels, the level 1 chain, the events, the GreenToC rubric (rubric.js) and the hidden solutions (solutions.js), in Romanian, English and Spanish
+js/engine/   the simulation (sim.js), the explanations (explain.js), the score, rubric and diagnosis (score.js) and the level 1 puzzle (puzzle.js), with no DOM
+js/          the interface texts and the number and money formats (i18n.js), saved settings (storage.js), a playthrough (game.js), progress (progress.js), the player profile (player.js), the one-page export (export.js), the hidden solutions (solution.js) and the application (main.js)
+js/ui/       the screens (profile, map, mission, quarter, result, report, puzzle, level end, export), the solution panel and drag and drop
+tests/       the tests (node --test)
+tools/       the solver, which tries every way to play a level, and the balance report
+```
 
-## Licență
+The scripts are classic scripts, not ES modules, so that the game also works when opened straight from the file (`file://`).
 
-Codul e publicat sub licența MIT (vezi [LICENSE](LICENSE)). Textele proprii ale jocului sunt sub [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Materialele citate din curs, din proiectul GreenToC și din studii rămân ale autorilor lor; sursele sunt în [CREDITS.md](CREDITS.md). Lights Off nu e un produs oficial al proiectului GreenToC.
+The figures on the cards are illustrative: from the studies the game only takes the direction of the effects, and the source sits next to each card. The 0–3 rubric, the checklist for a credible Theory of Change, the 5 causes and the 8 principles come from GreenToC Module 2 (Stella Timotheou, IRESET) and from course C4.
+
+## License
+
+The code is released under the MIT license (see [LICENSE](LICENSE)). The game’s own texts are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Material quoted from the course, from the GreenToC project and from studies remains its authors’; the sources are listed in [CREDITS.md](CREDITS.md) (in Romanian). Lights Off is not an official product of the GreenToC project.

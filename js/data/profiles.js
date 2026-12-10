@@ -8,18 +8,18 @@
   SL.data.profiles = [
     {
       id: 'uituc', icon: '😴', count: 270, base: 1.15,
-      name: { ro: 'Uitucul', en: 'The Forgetful' },
-      trait: { ro: 'vrea să economisească, dar uită', en: 'wants to save, but forgets' }
+      name: { ro: 'Uitucul', en: 'The Forgetful', es: 'El Olvidadizo' },
+      trait: { ro: 'vrea să economisească, dar uită', en: 'wants to save, but forgets', es: 'quiere ahorrar, pero se olvida' }
     },
     {
       id: 'conformist', icon: '👥', count: 210, base: 1.0,
-      name: { ro: 'Conformistul', en: 'The Conformist' },
-      trait: { ro: 'face ce fac ceilalți', en: 'does what others do' }
+      name: { ro: 'Conformistul', en: 'The Conformist', es: 'El Conformista' },
+      trait: { ro: 'face ce fac ceilalți', en: 'does what others do', es: 'hace lo que hacen los demás' }
     },
     {
       id: 'econom', icon: '🌱', count: 120, base: 0.7,
-      name: { ro: 'Economul', en: 'The Saver' },
-      trait: { ro: 'consumă deja puțin', en: 'already uses little' }
+      name: { ro: 'Economul', en: 'The Saver', es: 'El Ahorrador' },
+      trait: { ro: 'consumă deja puțin', en: 'already uses little', es: 'ya consume poco' }
     }
   ];
 

@@ -46,6 +46,11 @@ button { font: inherit; color: inherit; }
 .stats + .tools { margin-left: 0; }
 .tool { padding: 7px 12px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 10px; background: transparent; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; }
 .tool:hover { background: rgba(255, 255, 255, .12); }
+.langs { display: flex; gap: 4px; }
+.tool.lang { min-width: 40px; padding: 7px 8px; }
+.tool.lang.on { color: #0a2216; background: #fff; border-color: #fff; }
+.brand { user-select: none; }
+.reveal-badge { align-self: center; font-size: 18px; }
 
 /* Shared pieces */
 .panel { border-radius: 16px; background: var(--panel); box-shadow: 0 8px 24px rgba(0, 0, 0, .28); }
@@ -450,6 +455,21 @@ button.actor:not([aria-disabled="true"]):hover { border-color: #d7b8d9; border-l
 .figures b { font-size: 24px; color: var(--teal-d); }
 .figures span { font-size: 12.5px; color: var(--muted); }
 
+/* A level's solution, once revealed: 7 quick clicks on the logo, or typing "greenchange" */
+.solution { padding: 14px 18px; border: 2px dashed var(--gold-d); background: var(--gold-l); }
+.solution summary { cursor: pointer; font-size: 15px; font-weight: 800; }
+.solution summary small { font-size: 12px; font-weight: 400; color: var(--muted); }
+.solution p, .solution ul, .solution .quote { margin: 8px 0 0; font-size: 14px; }
+.solution ul { padding-left: 20px; display: flex; flex-direction: column; gap: 3px; }
+.solution-plan { width: 100%; margin-top: 10px; border-collapse: collapse; background: #fff; font-size: 13.5px; }
+.solution-plan th, .solution-plan td { padding: 5px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.solution-plan thead th { font-size: 11.5px; letter-spacing: .3px; text-transform: uppercase; color: var(--muted); }
+.solution-plan .num { text-align: right; white-space: nowrap; }
+.solution-plan tbody th { white-space: nowrap; }
+.solution-plan tr.now { background: #fff1b8; }
+.solution-plan tr.now .badge { margin-left: 6px; }
+.solution-note { font-weight: 600; }
+
 /* The one-page Theory of Change (export) */
 .page-tools .field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; }
 .page-tools input { padding: 10px 12px; border: 2px solid var(--line); border-radius: 10px; font: inherit; font-weight: 400; }
@@ -520,6 +540,7 @@ button.actor:not([aria-disabled="true"]):hover { border-color: #d7b8d9; border-l
   .stats { order: 3; width: 100%; margin-left: 0; gap: 6px; }
   .stat { padding: 4px 8px; font-size: 12.5px; }
   .stats + .tools, .tools { margin-left: auto; }
+  .tool.lang { min-width: 34px; padding: 6px; }
   .hero { flex-direction: column; align-items: flex-start; gap: 12px; padding: 18px; }
   .hero-logo { width: 60px; height: 60px; font-size: 32px; border-radius: 18px; }
   .hero h1 { font-size: 28px; }
@@ -555,6 +576,15 @@ button.actor:not([aria-disabled="true"]):hover { border-color: #d7b8d9; border-l
   .score { min-width: 0; text-align: left; }
   .onepage { padding: 16px; }
   .chain-page { grid-template-columns: 1fr; }
+  /* The solution plan, one block per quarter: quarter and use on top, then the cards, then the prediction */
+  .solution { padding: 12px; }
+  .solution-plan thead { display: none; }
+  .solution-plan, .solution-plan tbody { display: block; }
+  .solution-plan tr { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  .solution-plan th, .solution-plan td { padding: 0; border: 0; }
+  .solution-plan td { grid-column: 1 / -1; }
+  .solution-plan td.num { grid-column: 2; grid-row: 1; }
+  .solution-plan td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
@@ -566,7 +596,7 @@ button.actor:not([aria-disabled="true"]):hover { border-color: #d7b8d9; border-l
   html, body { background: #fff !important; }
   body { min-height: 0; color: #000; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .topbar, .page-tools, #live { display: none !important; }
+  .topbar, .page-tools, .solution, #live { display: none !important; }
   .screen { max-width: none; margin: 0; padding: 0; }
   .stack { gap: 0; }
   .onepage { gap: 5px; padding: 0; border-radius: 0; box-shadow: none; font-size: 9pt; line-height: 1.25; }
