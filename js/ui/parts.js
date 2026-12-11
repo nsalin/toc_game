@@ -135,22 +135,66 @@
   // Each language under its own name, so it can be found whatever language is on screen.
   const LANG_NAMES = { ro: 'Română', en: 'English', es: 'Español' };
 
-  // Letters typed on the language menu count towards the secret word (main.js), so its type-ahead is turned off.
-  function noTypeAhead(event) {
-    if (/^\S$/.test(event.key) && !event.ctrlKey && !event.metaKey && !event.altKey) event.preventDefault();
-  }
-
-  // The current language, with a native <select> laid over it (style.css): the browser's own list, by mouse, keyboard or touch.
+  // The language menu, drawn like the game in every browser: a menu button (WAI-ARIA) whose list opens on the current
+  // language. Arrows, Home and End move; Enter, Space or a click choose; Escape, Tab or a click elsewhere close it.
+  // There is no search by letter, so letters typed on it go to the secret word (main.js) and never change the language.
   function languageMenu(act) {
     const { t, lang, LANGS } = SL.i18n;
-    return h('div', { class: 'tool lang-pick' },
+    const items = LANGS.map((code) => h('button', {
+      class: 'lang-option', type: 'button', role: 'menuitemradio', 'aria-checked': String(code === lang), tabindex: '-1', lang: code,
+      onclick: () => (code === lang ? close(true) : act.lang(code))
+    },
+      h('span', { class: 'lang-code', 'aria-hidden': 'true' }, code.toUpperCase()),
+      h('span', null, LANG_NAMES[code]),
+      h('span', { class: 'lang-check', 'aria-hidden': 'true' }, '✓')));
+    const menu = h('div', { class: 'lang-menu', id: 'lang-menu', role: 'menu', 'aria-label': t('lang.label'), hidden: true, onkeydown: menuKey }, items);
+    const chip = h('button', {
+      class: 'tool lang-pick', type: 'button', 'aria-haspopup': 'menu', 'aria-expanded': 'false', 'aria-controls': 'lang-menu',
+      'data-focus': 'nav:lang', onclick: () => (menu.hidden ? open() : close(true)), onkeydown: chipKey
+    },
       h('span', { 'aria-hidden': 'true' }, '🌐'),
-      h('span', { 'aria-hidden': 'true' }, LANG_NAMES[lang]),
-      h('span', { class: 'chevron', 'aria-hidden': 'true' }, '▾'),
-      h('select', {
-        class: 'lang-select', 'aria-label': t('lang.label'), 'data-focus': 'nav:lang',
-        onchange: (event) => act.lang(event.currentTarget.value), onkeydown: noTypeAhead
-      }, LANGS.map((code) => h('option', { value: code, lang: code, selected: code === lang }, LANG_NAMES[code]))));
+      h('span', { class: 'sr-only' }, `${t('lang.label')}: `),
+      h('span', null, LANG_NAMES[lang]),
+      h('span', { class: 'chevron', 'aria-hidden': 'true' }, '▾'));
+    const box = h('div', { class: 'lang', onfocusout: leave }, chip, menu);
+
+    function open() {
+      menu.hidden = false;
+      chip.setAttribute('aria-expanded', 'true');
+      document.addEventListener('pointerdown', outside, true);
+      items[LANGS.indexOf(lang)].focus();
+    }
+    function close(refocus) {
+      document.removeEventListener('pointerdown', outside, true);
+      if (menu.hidden) return;
+      menu.hidden = true;
+      chip.setAttribute('aria-expanded', 'false');
+      if (refocus) chip.focus();
+    }
+    // A click or a tap anywhere else closes the list, and so does Tab out of it.
+    function outside(event) {
+      if (!box.contains(event.target)) close(false);
+    }
+    function leave(event) {
+      if (event.relatedTarget && !box.contains(event.relatedTarget)) close(false);
+    }
+    function chipKey(event) {
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+      event.preventDefault();
+      open();
+    }
+    function menuKey(event) {
+      const at = items.indexOf(document.activeElement);
+      const to = { ArrowDown: at + 1, ArrowUp: at - 1, Home: 0, End: items.length - 1 }[event.key];
+      if (to !== undefined) {
+        event.preventDefault();
+        items[(to + items.length) % items.length].focus();
+      } else if (event.key === 'Escape' || (event.key === 'Tab' && event.shiftKey)) {
+        event.preventDefault();
+        close(true);
+      }
+    }
+    return box;
   }
 
   function topbar(app, act, options) {

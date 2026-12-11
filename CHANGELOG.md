@@ -6,6 +6,7 @@ All notable changes to Lights Off. The format follows [Keep a Changelog](https:/
 
 ### Changed
 
+- The language menu opens a list drawn in the game’s style, the same in every browser, instead of the browser’s own list. It works with a mouse, a finger or the keyboard (arrows, Home, End, Enter, Escape), and screen readers announce it as a menu with the current language checked.
 - The Spanish game map is now `map/es_explicaciones.md` (it was `sp_explicaciones.md`), named with the language code the game uses, like the Romanian and English files.
 
 ## [0.4.0] – 2026-12-10

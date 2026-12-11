@@ -45,6 +45,12 @@ async function firstVisit(page, hash = '') {
   await page.click('[data-focus="setup:skip"]');
 }
 
+// The language menu in the top bar, by mouse.
+async function chooseLanguage(page, name) {
+  await page.click('[data-focus="nav:lang"]');
+  await page.getByRole('menuitemradio', { name }).click();
+}
+
 // Level 7 played with its checked plan, to its end.
 function playLevel7(page) {
   return page.evaluate(() => {
@@ -168,7 +174,7 @@ test('resetting the progress keeps the profile; resetting everything brings back
   expect(await state(page)).toMatchObject({ screen: 'menu', runs: '', stars: 0, reveal: false });
   expect(await page.evaluate(() => SL.player.current.name)).toBe('Ana');
 
-  await page.selectOption('.lang-select', 'es');
+  await chooseLanguage(page, 'Español');
   await page.click('[data-focus="map:reset"]');
   await page.click('[data-focus="reset:all"]');
   expect(await state(page)).toMatchObject({ screen: 'setup', first: true, lang: 'es' });
@@ -191,16 +197,55 @@ test('seven quick clicks on the logo show one level, "greenchange" every level, 
   await expect(page.locator('.solution')).toHaveCount(0);
 });
 
-test('the language menu follows the browser, switches the game, and leaves typed letters to the secret word', async ({ browser, baseURL }) => {
+test('the language menu follows the browser, works by mouse and keyboard, and leaves typed letters to the secret word', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ locale: 'es-ES', baseURL });
   const page = await context.newPage();
   await firstVisit(page);
   expect(await state(page)).toMatchObject({ lang: 'es' });
-  await page.selectOption('.lang-select', 'en');
-  await expect(page.locator('.lang-pick')).toContainText('English');
-  await page.focus('.lang-select');
+  const chip = page.locator('[data-focus="nav:lang"]');
+  const menu = page.getByRole('menu');
+  const item = (name) => page.getByRole('menuitemradio', { name });
+
+  // By mouse: the list opens on the language in use, a choice switches the game, a click elsewhere closes the list.
+  await chip.click();
+  await expect(chip).toHaveAttribute('aria-expanded', 'true');
+  await expect(item('Español')).toHaveAttribute('aria-checked', 'true');
+  await expect(item('Español')).toBeFocused();
+  await item('English').click();
+  expect(await state(page)).toMatchObject({ lang: 'en' });
+  await expect(chip).toContainText('English');
+  await expect(menu).toBeHidden();
+  await chip.click();
+  await page.locator('h1').click();
+  await expect(menu).toBeHidden();
+  await expect(chip).toHaveAttribute('aria-expanded', 'false');
+
+  // By keyboard: the arrows go round, Home and End jump, Escape closes, Enter chooses; focus comes back to the chip.
+  await chip.focus();
+  await page.keyboard.press('Enter');
+  await expect(item('English')).toBeFocused();
+  await page.keyboard.press('ArrowDown');
+  await expect(item('Español')).toBeFocused();
+  await page.keyboard.press('ArrowDown');
+  await expect(item('Română')).toBeFocused();
+  await page.keyboard.press('End');
+  await expect(item('Español')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeHidden();
+  await expect(chip).toBeFocused();
+  await page.keyboard.press('ArrowUp');
+  await page.keyboard.press('Home');
+  await page.keyboard.press('Enter');
+  expect(await state(page)).toMatchObject({ lang: 'ro' });
+  await expect(chip).toBeFocused();
+
+  // Letters typed on the open list go to the secret word, never to the language.
+  await page.keyboard.press('Enter');
+  await expect(item('Română')).toBeFocused();
   await page.keyboard.type('greenchange');
-  expect(await state(page)).toMatchObject({ lang: 'en', reveal: true });
+  expect(await state(page)).toMatchObject({ lang: 'ro', reveal: true });
+  await expect(menu).toBeHidden();
+  await expect(chip).toBeFocused();
   await context.close();
 });
 
@@ -215,6 +260,9 @@ test('axe-core finds no accessibility problems on the main screens', async ({ pa
   const found = await scan('profile form');
   await page.click('[data-focus="setup:skip"]');
   found.push(...await scan('menu'));
+  await page.click('[data-focus="nav:lang"]');
+  found.push(...await scan('language menu'));
+  await page.keyboard.press('Escape');
   await page.evaluate(() => SL.app.actions.mission(7));
   found.push(...await scan('mission'));
   await page.evaluate(() => {
@@ -272,6 +320,11 @@ test('on a phone, nothing is wider than the screen', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 780 });
   await firstVisit(page);
   const widths = [await page.evaluate(() => document.documentElement.scrollWidth)];
+  await page.click('[data-focus="nav:lang"]');
+  const menu = await page.getByRole('menu').boundingBox();
+  widths.push(menu.x + menu.width, await page.evaluate(() => document.documentElement.scrollWidth));
+  expect(menu.x).toBeGreaterThanOrEqual(0);
+  await page.keyboard.press('Escape');
   await page.evaluate(() => {
     SL.app.actions.mission(7);
   });

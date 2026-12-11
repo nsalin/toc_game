@@ -491,7 +491,9 @@
 
   function render() {
     const active = document.activeElement;
-    const key = active && active.getAttribute ? active.getAttribute('data-focus') : null;
+    let key = active && active.getAttribute ? active.getAttribute('data-focus') : null;
+    // Drawing the screen again closes the language menu: focus that was in its list goes back to its chip.
+    if (active && active.closest && active.closest('.lang-menu')) key = 'nav:lang';
     const same = shown === app.screen;
     const scroll = window.scrollY;
     const container = document.getElementById('app');
@@ -530,10 +532,10 @@
 
   SL.app = { state: app, actions, render };
   // Typing the secret word outside a text field reveals the solution of every level, until the page is reloaded.
-  // The language menu counts as outside: parts.js turns off its type-ahead, so the letters cannot change the language.
+  // The language menu counts as outside: it has no search by letter (parts.js), so the letters cannot change the language.
   document.addEventListener('keydown', (event) => {
     if (event.ctrlKey || event.metaKey || event.altKey || event.key.length !== 1) return;
-    if (event.target.closest && event.target.closest('input, textarea, select:not(.lang-select), [contenteditable]')) return;
+    if (event.target.closest && event.target.closest('input, textarea, select, [contenteditable]')) return;
     const next = SL.solution.typed(typed, event.key);
     typed = next.buffer;
     if (!next.unlocked || app.reveal.all) return;
