@@ -2,6 +2,12 @@
 
 All notable changes to Lights Off. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the versions follow [Semantic Versioning](https://semver.org/): until 1.0, a new minor version may change how the game plays.
 
+## [Unreleased]
+
+### Changed
+
+- The Spanish game map is now `map/es_explicaciones.md` (it was `sp_explicaciones.md`), named with the language code the game uses, like the Romanian and English files.
+
 ## [0.4.0] – 2026-12-10
 
 ### Added
@@ -52,6 +58,7 @@ All notable changes to Lights Off. The format follows [Keep a Changelog](https:/
 
 - Levels 1–7, the player profile, the GreenToC 0–3 rubric, “Why didn’t it work?”, the impact on your campus and the one-page Theory of Change, in Romanian and English.
 
+[Unreleased]: https://github.com/nsalin/toc_game/compare/v0.4.0...HEAD
 [0.4.0]: https://github.com/nsalin/toc_game/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/nsalin/toc_game/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/nsalin/toc_game/compare/v0.2.0...v0.2.1

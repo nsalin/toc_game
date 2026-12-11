@@ -2,7 +2,7 @@
 
 **Play:** https://nsalin.github.io/toc_game/ · **Code:** https://github.com/nsalin/toc_game
 
-**Other languages:** [Română](ro_explicatii.md) · [Español](sp_explicaciones.md)
+**Other languages:** [Română](ro_explicatii.md) · [Español](es_explicaciones.md)
 
 > ⚠️ Contains the solutions of every level: try on your own first.
 

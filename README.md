@@ -12,7 +12,7 @@ An educational game about the Theory of Change and saving energy on campus, buil
 
 > **Status:** version 0.4.0, a test version. All 7 levels can be played. Next: testing with classmates and a proofreading of the texts (the Spanish especially), then version 1.0.
 
-**Game map:** the concept, what the game is for and the checked solution of every level, one file per language (they contain the answers): [Română](map/ro_explicatii.md) · [English](map/en_explanations.md) · [Español](map/sp_explicaciones.md).
+**Game map:** the concept, what the game is for and the checked solution of every level, one file per language (they contain the answers): [Română](map/ro_explicatii.md) · [English](map/en_explanations.md) · [Español](map/es_explicaciones.md).
 
 ## Features
 

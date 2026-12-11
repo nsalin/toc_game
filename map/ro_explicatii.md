@@ -2,7 +2,7 @@
 
 **Joacă:** https://nsalin.github.io/toc_game/ · **Codul:** https://github.com/nsalin/toc_game
 
-**Alte limbi:** [English](en_explanations.md) · [Español](sp_explicaciones.md)
+**Alte limbi:** [English](en_explanations.md) · [Español](es_explicaciones.md)
 
 > ⚠️ Conține soluțiile nivelurilor: încearcă întâi singur.
 
