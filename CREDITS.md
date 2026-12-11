@@ -4,7 +4,7 @@ Lights Off is built on course materials and on published studies; their rights r
 
 ## Permissions
 
-The course materials and the GreenToC Module 2 materials used in the game (the 0–3 rubric, the checklist for a credible Theory of Change, the 5 causes and the 8 principles), including the game’s Romanian and Spanish translations of them, are used with the agreement of prof. D. L. Lacrămă (December 2026).
+For the course materials and the GreenToC Module 2 materials used in the game (the 0–3 rubric, the checklist for a credible Theory of Change, the 5 causes and the 8 principles), including the game’s Romanian and Spanish translations of them, we have asked prof. D. L. Lacrămă for his agreement (December 2026). Until he answers, they are used with their source cited.
 
 ## The course
 
@@ -45,7 +45,7 @@ The icons inside the game are emoji from the system font; the game uses no image
 
 Lights Off e construit pe materiale de curs și pe studii publicate; drepturile asupra lor rămân ale autorilor. Lights Off nu e un produs oficial al proiectului GreenToC.
 
-- **Acordul:** materialele cursului și cele din Modulul 2 GreenToC folosite în joc (grila 0–3, lista pentru o Teorie a Schimbării credibilă, cele 5 cauze și cele 8 principii), inclusiv traducerile lor în română și spaniolă făcute pentru joc, sunt folosite cu acordul prof. D. L. Lacrămă (decembrie 2026).
+- **Acordul:** pentru materialele cursului și cele din Modulul 2 GreenToC folosite în joc (grila 0–3, lista pentru o Teorie a Schimbării credibilă, cele 5 cauze și cele 8 principii), inclusiv traducerile lor în română și spaniolă făcute pentru joc, am cerut acordul prof. D. L. Lacrămă (decembrie 2026). Până la răspuns, le folosim cu sursa citată.
 - **Cursul:** Lacrămă, D. L. (2026), *Transformarea Verde*, cursurile C0–C4: planul local de acțiune (C3); lanțul Teoriei Schimbării, exemplul „Universitatea X”, harta actorilor, verificarea ipotezelor, cele 8 principii și termenii grilei 0–3 în română (C4).
 - **GreenToC:** Timotheou, S. (IRESET), Modulul 2, *Theory of Change*; Modulul 3, Lecția 3, despre mentenanța predictivă; newsletterele proiectului; paginile greentoc.eu.
 - **Studiile și datele:** lista de mai sus. Din studii, jocul ia doar direcția efectelor; cifrele din cărți sunt ilustrative. Factorul de emisie: 226 g CO₂e/kWh, România, 2023 (Agenția Europeană de Mediu, 2025).

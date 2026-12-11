@@ -100,7 +100,7 @@ If you use Lights Off in teaching or research, please cite it: GitHub shows “C
 
 ## Credits, permissions and license
 
-The 0–3 rubric, the checklist for a credible Theory of Change, the 5 causes and the 8 principles come from GreenToC Module 2 (Stella Timotheou, IRESET); the chain of a Theory of Change, the “University X” example and the terms in Romanian come from the course C0–C4 (D. L. Lacrămă). Both, including our Romanian and Spanish translations, are used with the agreement of prof. D. L. Lacrămă. The studies and data behind the game are listed in [CREDITS.md](CREDITS.md).
+The 0–3 rubric, the checklist for a credible Theory of Change, the 5 causes and the 8 principles come from GreenToC Module 2 (Stella Timotheou, IRESET); the chain of a Theory of Change, the “University X” example and the terms in Romanian come from the course C0–C4 (D. L. Lacrămă). Both are cited with their source; we have asked prof. D. L. Lacrămă for his agreement to use them, including our Romanian and Spanish translations (December 2026). The studies and data behind the game are listed in [CREDITS.md](CREDITS.md).
 
 The code is released under the MIT license (see [LICENSE](LICENSE)); keep the notice at the top of each file when you reuse it. The game’s own texts are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Material quoted from the course, from the GreenToC project and from studies remains its authors’. Lights Off is not an official product of the GreenToC project.
 
